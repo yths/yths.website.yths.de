@@ -1,0 +1,172 @@
+# yths-site-generator configuration.
+# Each value is a decision that you make. The generator does not make it.
+
+# Name of the site.
+# The name is in the title of each page and in the header of each page.
+# Proposed value: "Site"
+title = "yths.de"
+
+# Language of the content, as a BCP 47 tag.
+# The tag is the lang attribute of each page. Screen readers and hyphenation use it.
+# Proposed value: "en"
+language = "en"
+
+# Address of the site on the web, with / at the end, or empty.
+# For example https://example.org/. With an address, each page names its address and its preview image, and the site gets feed.xml (the pages with a date), sitemap.xml and 404.html. Empty: the site has none of these, for example a site that is only on a disk.
+# Proposed value: ""
+url = "https://yths.de/"
+
+# Make the site ready for GitHub Pages.
+# The site then gets the file .nojekyll: GitHub Pages publishes each file as it is. The address in url can be your own domain without a path, for example https://example.org/. Then the site also gets the file CNAME with the name of that domain. Select no for each other server.
+# Proposed value: false
+github_pages = true
+
+# Folder with the Markdown files, relative to this file.
+# Each .md file becomes a page. The site contains each other file as it is.
+# Proposed value: "content"
+content = "content"
+
+# Folder of the theme, relative to this file.
+# The folder has config.json (the font) and palette.json (the colours). The README tells the format.
+# Proposed value: "theme"
+theme = "theme"
+
+# Folder for the site, relative to this file.
+# The build command writes the site into this folder. GitHub Pages publishes the folder docs of a repository: use docs for such a site. The option --out of the build command replaces this value for one build.
+# Proposed value: "out"
+output = "docs"
+
+# Markdown file with the text at the end of each page, relative to the content folder, or empty.
+# For example _footer.md: a name that starts with _ is not a page of the site. Write there who makes the site, the licence, and the links to the contact, the imprint and the privacy page. The text cannot have a heading.
+# Proposed value: ""
+footer = ""
+
+# PNG image for the icon of the site, relative to the content folder, or empty.
+# Empty: the icon is a square in the highlight colour of the theme. With an image, for example _icon.png: the icon is that image. It must be a square of 512 px or more. A name that starts with _ is not a file of the site. The site gets favicon.ico, the icons for the home screen of a phone and manifest.webmanifest.
+# Proposed value: ""
+icon = ""
+
+# Generic font family after the theme family.
+# The browser uses this family if it does not have the theme family.
+# Permitted values: serif, sans-serif, monospace, system-ui, ui-serif, ui-sans-serif, ui-monospace.
+# Proposed value: "sans-serif"
+font_fallback = "sans-serif"
+
+# WOFF2 files of the theme family, relative to this file.
+# Each entry is { path = "fonts/x.woff2", weight = 400, style = "normal" }. The site contains the files. Without files, the browser uses an installed font.
+# Proposed value: []
+font_files = []
+
+# Format of the images in the site.
+# webp converts each PNG, GIF and JPEG image to WebP, which all current browsers show. The picture stays the same: a PNG or GIF image keeps each pixel, and a JPEG image gets the quality of image_quality. An image stays as it is if WebP is not smaller or cannot show it in the same manner. The links in the pages follow the new file names. original copies each image as it is.
+# Permitted values: webp, original.
+# Proposed value: "webp"
+image_format = "webp"
+
+# Quality of a WebP image that comes from a JPEG image, from 1 to 100.
+# A higher value keeps more of the picture and gives a larger file. Only image_format = webp uses this setting, and only for JPEG images.
+# Permitted values: 1 to 100.
+# Proposed value: 90
+image_quality = 90
+
+# Make a preview image for each page.
+# A messenger or a social network that shows a link to a page shows this image: the title and the thesis of the page on the highlight colour. Each page adds one PNG file to the site. Only a site with url has preview images.
+# Proposed value: true
+preview_cards = true
+
+# Kind of site navigation.
+# map shows each section and subsection, and the pages of the current subsection as a row of ticks. On a phone, the map opens from the current path. list is a plain list of the top-level pages.
+# Permitted values: map, list.
+# Proposed value: "map"
+navigation = "map"
+
+# Keep the map navigation at the top of the window while the page scrolls.
+# The navigation then always uses a part of the height of the window. It does not stay at the top in a window lower than 560 px or without JavaScript. The list navigation does not use this setting.
+# Proposed value: true
+navigation_sticky = true
+
+# Show each word of the map navigation with a capital first letter.
+# The titles in the content do not change: 'About this site' shows as 'About This Site' in the navigation only. The name of the site stays as you write it. Select no for a language that does not write titles in this manner, for example German. The list navigation does not use this setting.
+# Proposed value: true
+navigation_title_case = true
+
+# Name of the navigation for a screen reader, in the language of the content.
+# A screen reader tells this name when the reader goes to the navigation. The name is not visible.
+# Proposed value: "Site"
+label_navigation = "Site"
+
+# Text of the map button on a phone when the page is not in a section, in the language of the content.
+# Only the map navigation uses this text.
+# Proposed value: "Browse"
+label_browse = "Browse"
+
+# Word for the previous page, in the language of the content.
+# Only the map navigation uses this word.
+# Proposed value: "Previous"
+label_previous = "Previous"
+
+# Word for the next page, in the language of the content.
+# Only the map navigation uses this word.
+# Proposed value: "Next"
+label_next = "Next"
+
+# Layout of a page.
+# essay shows the thesis, a map of the parts, numbered parts (one for each '## ' heading) with margin notes, and the next page. project presents a project at a different location. It shows the promise adjacent to the main image, and numbered parts with facts, image rows and quotes. It ends with one link to the project. plain shows the content as it is. A page can select a different layout in its front matter.
+# Permitted values: essay, project, plain.
+# Proposed value: "essay"
+layout = "essay"
+
+# Heading of the thesis of a page, in the language of the content.
+# Only the essay layout uses this text.
+# Proposed value: "The short version"
+label_short_version = "The short version"
+
+# Name of the map of the parts of a page, for screen readers.
+# The essay and the project layout use this text.
+# Proposed value: "On this page"
+label_contents = "On this page"
+
+# Position of a page in its subsection.
+# The essay and the project layout use this text. {index} is the position, {count} the number of pages.
+# Proposed value: "{index} of {count}"
+label_position = "{index} of {count}"
+
+# Heading of the promise of a project page, in the language of the content.
+# Only the project layout uses this text.
+# Proposed value: "The promise"
+label_promise = "The promise"
+
+# Heading of the closing block of a project page, with the link to the project.
+# Only the project layout uses this text.
+# Proposed value: "Get it"
+label_get = "Get it"
+
+# Subtitle of the closing block in the map of the parts of a project page.
+# Only the project layout uses this text.
+# Proposed value: "Where it lives"
+label_get_subtitle = "Where it lives"
+
+# Sentence of the closing block of a project page, if its front matter has no 'closing'.
+# Only the project layout uses this text.
+# Proposed value: "The project itself lives outside this site."
+label_closing = "The project itself lives outside this site."
+
+# Title of the page for an address that does not exist, in the language of the content.
+# Most servers show 404.html for such an address. Only a site with url has this page.
+# Proposed value: "Page not found"
+label_not_found = "Page not found"
+
+# Show a button that switches between the light mode and the dark mode.
+# Without the button, each page follows the mode of the system. With the button, the browser keeps the selection for all pages. JavaScript is necessary for the button. Without JavaScript, the page shows no button.
+# Proposed value: true
+mode_toggle = true
+
+# Text of the mode button while the page shows the light mode, in the language of the content.
+# The button shows the mode that it selects. This text names the dark mode.
+# Proposed value: "Dark mode"
+mode_toggle_label = "Dark mode"
+
+# Text of the mode button while the page shows the dark mode, in the language of the content.
+# The button shows the mode that it selects. This text names the light mode.
+# Proposed value: "Light mode"
+mode_toggle_label_light = "Light mode"
